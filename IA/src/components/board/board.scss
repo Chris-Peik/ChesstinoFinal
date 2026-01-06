@@ -1,0 +1,333 @@
+.board-container {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  padding: 15px;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+
+  @media (max-width: 1000px) {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
+.board {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Panel lateral de información y sugerencias */
+.info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.8) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  width: 300px;
+  max-height: 100%;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  @media (max-width: 1000px) {
+    width: 100%;
+    max-width: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-height: 30vh;
+    overflow-y: auto;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 3px;
+
+    &:hover {
+      background: rgba(0, 212, 255, 0.5);
+    }
+  }
+}
+
+.panel-section {
+  width: 100%;
+
+  @media (max-width: 1000px) {
+    width: auto;
+    min-width: 200px;
+    flex: 1;
+  }
+}
+
+.section-title {
+  color: #00d4ff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+  padding-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Análisis de movimientos */
+.moves-analysis {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 5px;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 2px;
+  }
+}
+
+.move-item {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 10px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.4);
+    transform: translateX(5px);
+    border-color: rgba(0, 212, 255, 0.3);
+  }
+
+  &.suggested {
+    background: rgba(0, 255, 100, 0.15);
+    border-color: rgba(0, 255, 100, 0.5);
+    box-shadow: 0 0 15px rgba(0, 255, 100, 0.2);
+
+    &:hover {
+      background: rgba(0, 255, 100, 0.25);
+      border-color: rgba(0, 255, 100, 0.8);
+      box-shadow: 0 0 20px rgba(0, 255, 100, 0.4);
+      transform: translateX(8px) scale(1.02);
+    }
+  }
+
+  // Cuando el mouse está sobre la casilla del tablero correspondiente
+  &.hovered {
+    box-shadow: 0 0 25px rgba(0, 255, 100, 0.8),
+      inset 0 0 15px rgba(0, 255, 100, 0.3);
+    border-color: rgba(0, 255, 100, 0.6);
+  }
+}
+
+.move-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.move-notation {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+}
+
+.move-probability {
+  font-size: 14px;
+  font-weight: 700;
+
+  &.favorable {
+    color: #00ff64;
+  }
+
+  &.neutral {
+    color: #ffd93d;
+  }
+
+  &.unfavorable {
+    color: #ff6b6b;
+  }
+}
+
+.move-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.move-bar-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+  border-radius: 3px;
+}
+
+/* Predicción */
+.prediction-card {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.win-probability {
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+  margin: 10px 0;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+
+  &.favorable {
+    color: #00ff64;
+    text-shadow: 0 0 15px rgba(0, 255, 100, 0.5);
+  }
+
+  &.neutral {
+    color: #ffd93d;
+    text-shadow: 0 0 15px rgba(255, 217, 61, 0.5);
+  }
+
+  &.unfavorable {
+    color: #ff6b6b;
+    text-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+  }
+}
+
+.prediction-label {
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.suggestion-move {
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  margin: 10px 0;
+  font-family: 'Courier New', monospace;
+  background: rgba(0, 255, 100, 0.1);
+  padding: 15px;
+  border-radius: 12px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(0, 255, 100, 0.5);
+}
+
+.suggestion-prob {
+  color: #00ff64;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.suggestion-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.suggestion-bar-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+  border-radius: 4px;
+}
+
+.suggestion-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+
+  p {
+    color: #00ff64;
+    font-size: 12px;
+    margin: 0;
+  }
+}
+
+.mini-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(0, 255, 100, 0.2);
+  border-top-color: #00ff64;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Spinner overlay */
+.analyzing-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.85);
+  padding: 25px;
+  border-radius: 15px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+  border: 1px solid rgba(0, 212, 255, 0.5);
+
+  p {
+    color: #00d4ff;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.analyzing-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(0, 212, 255, 0.2);
+  border-top-color: #00d4ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

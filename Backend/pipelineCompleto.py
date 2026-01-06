@@ -40,7 +40,7 @@ def ejecutarPipeline():
     # Para prueba rápida: 1000 partidas
     # Para producción: maxPartidas=None (todas las partidas)
     extraerFeatures(archivoLimpio, archivoEntrenamiento, 
-                   muestrasPorPartida=5, maxPartidas=1000)
+                   muestrasPorPartida=5, maxPartidas=20000)
     
     # PASO 3: Entrenar modelo
     print("\n" + "=" * 70)
